@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Canción - Diego Gobernador</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #e5ddd5; }
+        .container { max-width: 450px; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin: auto; }
+        h2 { color: #075e54; text-align: center; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #333; }
+        input, textarea, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 15px; background-color: #25d366; color: white; border: none; border-radius: 8px; margin-top: 25px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #128c7e; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎵 Mi Canción Personalizada</h2>
+    
+    <label>Tu Nombre:</label>
+    <input type="text" id="nombre" placeholder="Ej. Diego">
+
+    <label>Título de la canción:</label>
+    <input type="text" id="titulo" placeholder="Ej. El Corrido de la Sierra">
+
+    <label>Género (¿Para quién es?):</label>
+    <select id="generoPersona">
+        <option value="Hombre">Para un Hombre</option>
+        <option value="Mujer">Para una Mujer</option>
+        <option value="Otro">Otro / Grupo</option>
+    </select>
+
+    <label>Estilo musical:</label>
+    <input type="text" id="estilo" placeholder="Ej. Norteño-Sax, Banda, Balada...">
+
+    <label>¿De qué quieres que hable la canción?:</label>
+    <textarea id="historia" rows="4" placeholder="Cuéntame los detalles, nombres o anécdotas que deben ir en la letra..."></textarea>
+
+    <button onclick="enviarWhatsApp()">🚀 Enviar Pedido por WhatsApp</button>
+</div>
+
+<script>
+    function enviarWhatsApp() {
+        // Número ya configurado
+        const miTelefono = "526147850078"; 
+        
+        // Recoger datos
+        const nombre = document.getElementById('nombre').value;
+        const titulo = document.getElementById('titulo').value;
+        const genero = document.getElementById('generoPersona').value;
+        const estilo = document.getElementById('estilo').value;
+        const historia = document.getElementById('historia').value;
+
+        // Validación simple
+        if(nombre === "" || historia === "" || estilo === "") {
+            alert("Por favor, llena los campos principales para poder ayudarte.");
+            return;
+        }
+
+        // Formatear mensaje para WhatsApp
+        const mensaje = `*NUEVO PEDIDO DE CANCIÓN*%0A%0A` +
+                        `*Cliente:* ${nombre}%0A` +
+                        `*Título:* ${titulo}%0A` +
+                        `*Género:* ${genero}%0A` +
+                        `*Estilo musical:* ${estilo}%0A` +
+                        `*Detalles:* ${historia}`;
+
+        // Crear URL y abrir
+        const url = `https://wa.me/${miTelefono}?text=${mensaje}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
